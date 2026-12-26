@@ -12,4 +12,7 @@ export default defineConfig({
     react(),
     babel({ presets: [reactCompilerPreset()] })
   ],
+  build: {
+  target: ['chrome87', 'safari14', 'firefox78', 'edge88'],
+},
 })
