@@ -55,3 +55,7 @@ tbody tr:nth-child(n+5) { animation-delay:.16s; }
 @keyframes sheet-in { from { transform:translateY(100%); } }
 @keyframes nav-in { from { transform:scale(.94); } }
 @keyframes spin { to { transform:rotate(360deg); } }
+
+@media (max-width:800px) {
+  .overlay { backdrop-filter:none; }
+}
