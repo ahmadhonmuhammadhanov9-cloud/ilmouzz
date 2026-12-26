@@ -1,0 +1,10 @@
+/* Umumiy ko‘rinish login.css dan olinadi */
+@import './login.css';
+
+.sign-meter { display: flex; align-items: center; gap: 12px; margin-top: -6px; --c: #b42318; }
+.sign-meter[data-score='2'] { --c: #b7791f; }
+.sign-meter[data-score='3'], .sign-meter[data-score='4'] { --c: #1f6b43; }
+.sign-meter div { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.sign-meter i { height: 5px; border-radius: 9px; background: #e4dff0; transition: background .3s; }
+.sign-meter i.on { background: var(--c); }
+.sign-meter span { min-width: 80px; font-size: .78rem; font-weight: 600; color: var(--c); }

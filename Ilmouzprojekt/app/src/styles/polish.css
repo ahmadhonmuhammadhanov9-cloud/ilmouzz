@@ -1,0 +1,57 @@
+/* Yangi ko‘rinish. responsive.css dan keyin ulanadi. */
+:root { --ease:cubic-bezier(.2,.8,.2,1); --lift:0 1px 2px rgba(45,15,100,.05), 0 12px 32px -18px rgba(45,15,100,.28); }
+body { background:radial-gradient(900px 420px at 85% -10%, rgba(123,58,237,.11), transparent 70%) fixed, var(--bg); -webkit-font-smoothing:antialiased; }
+.head h1 { letter-spacing:-.025em; font-weight:800; }
+.card { box-shadow:var(--lift); }
+.stat { transition:border-color .2s, box-shadow .2s; font-weight:600; }
+.stat b { letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+.stat:first-child { background:linear-gradient(135deg,#6d1fe8,#43089f); border-color:transparent; color:#e6dafc; }
+.stat:first-child b { color:#fff; }
+.stat:hover { border-color:rgba(120,70,220,.45); }
+td { font-variant-numeric:tabular-nums; }
+tbody tr { transition:background .15s; }
+input, select { transition:border-color .2s, box-shadow .2s; }
+:where(input, select):focus { outline:none; box-shadow:0 0 0 4px rgba(120,70,220,.2); }
+.btn:hover:not(:disabled) { box-shadow:0 8px 20px -8px rgba(91,16,214,.6); }
+.btn.ghost:hover:not(:disabled) { box-shadow:none; background:rgba(120,70,220,.08); }
+.btn:active:not(:disabled), .icon:active, .cell:active:not(:disabled), .month:active { transform:scale(.95); }
+.icon, .cell, .month { transition:transform .18s var(--ease), background-color .2s, filter .2s; }
+.cell:hover:not(:disabled), .month:hover { transform:translateY(-2px); filter:brightness(1.1); }
+button:focus-visible, a:focus-visible { outline:3px solid #a983f5; outline-offset:2px; }
+.nav a.active { box-shadow:0 8px 18px -10px rgba(91,16,214,.8); animation:nav-in .3s var(--ease); }
+.nav a svg { transition:transform .25s var(--ease); }
+.nav a:hover svg { transform:scale(1.18) rotate(-5deg); }
+
+/* Kirish animatsiyalari: backwards — tugagach transform qolmaydi, oynalar buzilmaydi */
+.page > * { animation:rise .45s var(--ease) backwards; }
+.page > :nth-child(2) { animation-delay:.05s; }
+.page > :nth-child(3) { animation-delay:.1s; }
+.page > :nth-child(n+4) { animation-delay:.15s; }
+.page > .overlay { animation:fade .2s backwards; }
+tbody tr { animation:fade .35s backwards; }
+tbody tr:nth-child(2) { animation-delay:.04s; }
+tbody tr:nth-child(3) { animation-delay:.08s; }
+tbody tr:nth-child(4) { animation-delay:.12s; }
+tbody tr:nth-child(n+5) { animation-delay:.16s; }
+.overlay { background:rgba(20,10,40,.5); backdrop-filter:blur(6px); animation:fade .2s backwards; }
+.modal { animation:modal-in .35s var(--ease) backwards; }
+.error { animation:fade .25s; }
+
+.loader { display:block; width:28px; height:28px; margin:12px auto; border:3px solid rgba(120,70,220,.2); border-top-color:var(--accent); border-radius:50%; animation:spin .7s linear infinite; }
+
+/* Kirish sahifalari */
+.auth-side { background:radial-gradient(120% 90% at 0% 0%, #7b2ff7, transparent 60%), #43089f; }
+.auth-card > * { animation:rise .5s var(--ease) backwards; }
+.auth-card > :nth-child(3) { animation-delay:.07s; }
+.auth-card > :nth-child(n+4) { animation-delay:.14s; }
+:root[data-theme='dark'] .auth { --bg:#15111f; --ink:#f1eefa; --muted:#a9a1bd; --line:#352d4a; }
+:root[data-theme='dark'] .auth-field input { background:#1f1a2e; }
+:root[data-theme='dark'] :is(.auth-link, .auth-eye, .auth-foot a, .auth-field input:focus + label, .auth-field input:not(:placeholder-shown) + label) { color:#bb9cff; }
+
+@media (max-width:800px) { .modal { animation-name:sheet-in; } .nav a.active { animation:none; } }
+@keyframes rise { from { opacity:0; transform:translateY(12px); } }
+@keyframes fade { from { opacity:0; } }
+@keyframes modal-in { from { opacity:0; transform:translateY(16px) scale(.96); } }
+@keyframes sheet-in { from { transform:translateY(100%); } }
+@keyframes nav-in { from { transform:scale(.94); } }
+@keyframes spin { to { transform:rotate(360deg); } }
