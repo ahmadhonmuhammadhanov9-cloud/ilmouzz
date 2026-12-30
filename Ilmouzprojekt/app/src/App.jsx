@@ -7,6 +7,7 @@ import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
 import Sign from './pages/Sign';
 import ResetPassword from './pages/ResetPassword';
+import About from './pages/About';
 import { PAGES } from './lib/pages';
 import './styles/app.css';
 import './styles/responsive.css';
@@ -48,12 +49,14 @@ export default function App() {
         <Route element={<AdminOnly />}>
           <Route path="/" element={<Dashboard />} />
           <Route path="/reports" element={<Suspense fallback={<div className="loader" />}><Reports /></Suspense>} />
+          <Route path="/about" element={<About />} />
           {Object.entries(PAGES).map(([table, page]) => (
             <Route key={table} path={`/${table}`}
               element={<Crud key={table} table={table} {...page} />} />
           ))}
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
+        
       </Routes>
     </BrowserRouter>
   );
