@@ -1,0 +1,16 @@
+.about { max-width: 860px; margin: 0 auto; text-align: center; line-height: 1.6; }
+.about-hero { padding: 48px 20px; border-radius: 24px; background: linear-gradient(135deg, #5b10d6, #8b45f5); color: #fff; animation: about-up .5s ease-out both; }
+.about-hero h1 { font-size: clamp(56px, 12vw, 96px); font-weight: 800; line-height: 1; }
+.about-hero span { display: inline-block; margin-top: 12px; padding: 3px 14px; border-radius: 99px; background: rgba(255,255,255,.18); font-size: 13px; }
+.about-intro { max-width: 620px; margin: 32px auto; }
+.about-intro p { color: var(--muted); font-size: 16px; }
+.about h2 { font-size: 20px; margin-bottom: 12px; }
+.about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; text-align: left; }
+.about-item { padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); transition: transform .2s, border-color .2s; animation: about-up .5s ease-out calc(var(--i) * 70ms) backwards; }
+.about-item:hover { transform: translateY(-4px); border-color: var(--brand); }
+.about-item svg { font-size: 26px; color: var(--accent); }
+.about-item h3 { margin: 10px 0 4px; font-size: 15px; }
+.about-item p { color: var(--muted); }
+.about footer { margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); }
+@keyframes about-up { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .about * { animation: none !important; transition: none !important; } }
