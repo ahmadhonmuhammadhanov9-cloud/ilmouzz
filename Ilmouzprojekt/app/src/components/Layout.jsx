@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet } from 'react-router-dom';
-import { LuLayoutDashboard, LuUsers, LuLayers, LuBookOpen, LuWallet, LuFileSpreadsheet, LuPencil, LuSun, LuMoon, LuLogOut } from 'react-icons/lu';
+import { LuLayoutDashboard, LuUsers, LuLayers, LuBookOpen, LuWallet, LuFileSpreadsheet, LuPencil, LuSun, LuMoon, LuLogOut, LuInfo } from 'react-icons/lu';
 import EditModal from './EditModal';
 import { useAuth } from '../context/AuthContext';
 
