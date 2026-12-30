@@ -7,7 +7,7 @@ import { useAuth } from '../context/AuthContext';
 const LINKS = [['/', 'Bosh sahifa', LuLayoutDashboard], ['/students', 'O‘quvchilar', LuUsers],
   ['/groups', 'Guruhlar', LuLayers], ['/courses', 'Kurslar', LuBookOpen],
   ['/payments', 'To‘lovlar', LuWallet],
-  ['/reports', 'Hisobotlar', LuFileSpreadsheet]];
+  ['/reports', 'Hisobotlar', LuFileSpreadsheet]],['/about', 'Biz haqimizda', LuInfo];
 
 export default function Layout() {
   const { profile, user, logout } = useAuth();
